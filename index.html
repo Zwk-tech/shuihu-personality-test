@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测一测你最像水浒传里的谁 | Water Margin Personality Test</title>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', 'Google Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #202124;
+        }
+
+        /* 封面页样式 */
+        .cover-page {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .cover-page.hidden {
+            display: none;
+        }
+
+        .cover-content {
+            text-align: center;
+            max-width: 800px;
+            animation: coverFadeIn 1s ease-out;
+        }
+
+        @keyframes coverFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cover-icon {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            animation: floatAnimation 3s ease-in-out infinite;
+        }
+
+        @keyframes floatAnimation {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .cover-icon-text {
+            font-size: 70px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cover-title {
+            font-size: 56px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .cover-subtitle {
+            font-size: 24px;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 48px;
+            font-weight: 400;
+        }
+
+        .cover-description {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .cover-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            color: white;
+            text-align: left;
+            margin-bottom: 24px;
+        }
+
+        .cover-feature {
+            display: flex;
+            align-items: start;
+            gap: 12px;
+        }
+
+        .cover-feature-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .cover-feature-text {
+            font-size: 15px;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+
+        .cover-stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            color: white;
+            margin-top: 32px;
+        }
+
+        .cover-stat {
+            text-align: center;
+        }
+
+        .cover-stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .cover-stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .start-btn {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 16px 64px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            margin-top: 32px;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+        }
+
+        /* 测试页面容器 */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            display: none;
+        }
+
+        .container.active {
+            display: block;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.6s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .header .subtitle {
+            font-size: 18px;
+            opacity: 0.95;
+            font-weight: 400;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 48px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+            margin-bottom: 20px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .progress-container {
+            margin-bottom: 40px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e8eaed;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .progress-text {
+            color: #5f6368;
+            font-size: 14px;
+            text-align: right;
+        }
+
+        .question-section {
+            display: none;
+        }
+
+        .question-section.active {
+            display: block;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .question-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #202124;
+            margin-bottom: 32px;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .option {
+            background: #f8f9fa;
+            border: 2px solid #e8eaed;
+            border-radius: 12px;
+            padding: 20px 24px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 16px;
+            color: #202124;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f5f6ff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+        }
+
+        .option-radio {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #dadce0;
+            border-radius: 50%;
+            flex-shrink: 0;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .option.selected .option-radio {
+            border-color: #667eea;
+            background: #667eea;
+        }
+
+        .option.selected .option-radio::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        /* 结果页面 */
+        .result-section {
+            display: none;
+        }
+
+        .result-section.active {
+            display: block;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .result-label {
+            color: #5f6368;
+            font-size: 16px;
+            margin-bottom: 16px;
+        }
+
+        .result-character-name {
+            font-size: 48px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .result-character-title {
+            font-size: 24px;
+            color: #764ba2;
+            font-weight: 500;
+        }
+
+        .character-icon {
+            width: 160px;
+            height: 160px;
+            margin: 32px auto;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);
+        }
+
+        .character-desc {
+            color: #5f6368;
+            line-height: 1.8;
+            margin-bottom: 32px;
+            font-size: 16px;
+        }
+
+        .character-traits {
+            background: #f8f9fa;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 32px;
+        }
+
+        .trait-title {
+            font-weight: 600;
+            color: #202124;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .trait-list {
+            color: #5f6368;
+            line-height: 2;
+            font-size: 15px;
+        }
+
+        .restart-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .cover-title {
+                font-size: 36px;
+            }
+
+            .cover-subtitle {
+                font-size: 18px;
+            }
+
+            .cover-icon {
+                width: 100px;
+                height: 100px;
+            }
+
+            .cover-icon-text {
+                font-size: 50px;
+            }
+
+            .cover-stats {
+                gap: 24px;
+            }
+
+            .cover-stat-number {
+                font-size: 28px;
+            }
+
+            .card {
+                padding: 32px 24px;
+            }
+
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .question-title {
+                font-size: 20px;
+            }
+
+            .result-character-name {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 封面页 -->
+    <div class="cover-page" id="coverPage">
+        <div class="cover-content">
+            <div class="cover-icon">
+                <div class="cover-icon-text">⚔️</div>
+            </div>
+            <h1 class="cover-title">测一测你最像水浒传里的谁</h1>
+            <p class="cover-subtitle">梁山好汉，各有千秋</p>
+
+            <div class="cover-description">
+                <div class="cover-features">
+                    <div class="cover-feature">
+                        <div class="cover-feature-icon">📚</div>
+                        <div class="cover-feature-text">
+                            <strong>经典名著</strong><br>
+                            基于水浒传人物性格深度分析
+                        </div>
+                    </div>
+                    <div class="cover-feature">
+                        <div class="cover-feature-icon">🎭</div>
+                        <div class="cover-feature-text">
+                            <strong>16位好汉</strong><br>
+                            涵盖不同性格类型的代表人物
+                        </div>
+                    </div>
+                    <div class="cover-feature">
+                        <div class="cover-feature-icon">🔍</div>
+                        <div class="cover-feature-text">
+                            <strong>精准匹配</strong><br>
+                            多维度性格特征分析系统
+                        </div>
+                    </div>
+                    <div class="cover-feature">
+                        <div class="cover-feature-icon">⚡</div>
+                        <div class="cover-feature-text">
+                            <strong>快速测试</strong><br>
+                            仅需2分钟了解你的江湖性格
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cover-stats">
+                    <div class="cover-stat">
+                        <div class="cover-stat-number">12</div>
+                        <div class="cover-stat-label">测评题目</div>
+                    </div>
+                    <div class="cover-stat">
+                        <div class="cover-stat-number">16</div>
+                        <div class="cover-stat-label">代表人物</div>
+                    </div>
+                    <div class="cover-stat">
+                        <div class="cover-stat-number">2</div>
+                        <div class="cover-stat-label">分钟完成</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="start-btn" onclick="startTest()">开始测试</button>
+        </div>
+    </div>
+
+    <!-- 测试页面 -->
+    <div class="container" id="testContainer">
+        <div class="header">
+            <h1>水浒人物测评</h1>
+            <p class="subtitle">回答问题，找到你的梁山对应人物</p>
+        </div>
+
+        <div class="card">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text" id="progressText">第 1 / 12 题</div>
+            </div>
+
+            <div class="question-section active" id="questionSection">
+                <h2 class="question-title" id="questionTitle"></h2>
+                <div class="options" id="optionsContainer"></div>
+            </div>
+
+            <div class="result-section" id="resultSection">
+                <div class="result-header">
+                    <div class="result-label">你最像的水浒人物是</div>
+                    <div class="result-character-name" id="characterName"></div>
+                    <div class="result-character-title" id="characterTitle"></div>
+                </div>
+
+                <div class="character-icon" id="characterIcon"></div>
+
+                <div class="character-desc" id="characterDesc"></div>
+
+                <div class="character-traits">
+                    <div class="trait-title">性格特征</div>
+                    <div class="trait-list" id="characterTraits"></div>
+                </div>
+
+                <button class="restart-btn" onclick="restartTest()">再测一次</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 水浒人物数据
+        const characters = {
+            songjiang: {
+                name: '宋江',
+                title: '及时雨',
+                emoji: '⚔️',
+                description: '你就像宋江一样，具有强大的领导力和感召力。你重情重义，善于团结他人，在团队中往往能起到凝聚作用。你有一颗仁义之心，总是愿意帮助他人，也因此赢得了众人的信任和尊重。你做事有谋略，懂得权衡利弊，追求更大的理想和目标。',
+                traits: '仁义、领导力、重情义、有谋略、忠诚'
+            },
+            wusong: {
+                name: '武松',
+                title: '行者',
+                emoji: '🐯',
+                description: '你就像武松一样，具有强烈的正义感和嫉恶如仇的性格。你勇敢果断，面对不公绝不退缩，有着钢铁般的意志。你独立自主，不愿依附他人，凡事都靠自己的实力解决。你为人正直，光明磊落，是朋友眼中最值得信赖的人。',
+                traits: '勇猛、正直、嫉恶如仇、独立、果断'
+            },
+            linchong: {
+                name: '林冲',
+                title: '豹子头',
+                emoji: '🔥',
+                description: '你就像林冲一样，外表看似温和，内心却有着坚定的信念。你为人谨慎，善于忍耐，但这并不代表软弱。当底线被触碰时，你会爆发出惊人的力量。你忠诚可靠，对朋友和家人极其重视，是个值得托付的人。',
+                traits: '隐忍、正义、忠诚、谨慎、坚韧'
+            },
+            likui: {
+                name: '李逵',
+                title: '黑旋风',
+                emoji: '⚡',
+                description: '你就像李逵一样，性格直率豪爽，从不掩饰自己的情绪。你做事冲动，但这源于你内心的真诚和对不公的愤怒。你重情重义，对认定的人绝对忠诚。你不喜欢复杂的算计，更喜欢用最直接的方式解决问题。虽然有时显得鲁莽，但你的真性情让人感到亲切。',
+                traits: '冲动、直率、豪爽、忠诚、真诚'
+            },
+            wuyong: {
+                name: '吴用',
+                title: '智多星',
+                emoji: '📚',
+                description: '你就像吴用一样，拥有过人的智慧和谋略。你善于分析局势，能在复杂的情况下找到最优解。你做事冷静理性，不轻易被情绪左右。你懂得运筹帷幄，用智慧而非蛮力解决问题。在团队中，你往往是出谋划策的军师角色。',
+                traits: '智慧、谋略、冷静、理性、深谋远虑'
+            },
+            luzhishen: {
+                name: '鲁智深',
+                title: '花和尚',
+                emoji: '🍺',
+                description: '你就像鲁智深一样，性格豪爽洒脱，侠肝义胆。你嫉恶如仇，看不惯不平之事，总是挺身而出。你为人真诚，不拘小节，活得自在洒脱。你重情重义，对朋友两肋插刀，是个值得深交的好兄弟。你的直率和豪迈让人如沐春风。',
+                traits: '豪爽、正义、侠义、洒脱、真诚'
+            },
+            lujunyi: {
+                name: '卢俊义',
+                title: '玉麒麟',
+                emoji: '🦄',
+                description: '你就像卢俊义一样，才华出众而又谦逊有礼。你能力很强，但从不张扬，以实力说话。你为人正直，品德高尚，举止优雅得体。你做事认真负责，追求完美，在自己的领域精益求精。你的气质和修养让人敬佩，是大家眼中的君子。',
+                traits: '才华横溢、谦逊、正直、优雅、追求完美'
+            },
+            gongsunsheng: {
+                name: '公孙胜',
+                title: '入云龙',
+                emoji: '⚡',
+                description: '你就像公孙胜一样，带有几分神秘色彩。你思想深邃，喜欢独处思考。你做事冷静沉着，不轻易表露情绪。你有自己独特的见解和追求，不随波逐流。你智慧过人，但更愿意保持低调。你追求内心的自由和超脱，是个特立独行的人。',
+                traits: '神秘、冷静、智慧、独立、超脱'
+            },
+            yangzhi: {
+                name: '杨志',
+                title: '青面兽',
+                emoji: '🗡️',
+                description: '你就像杨志一样，沉稳可靠，有着强烈的责任感。你经历过挫折，因此更加成熟稳重。你做事认真负责，绝不轻易放弃。你为人正直，但也懂得现实的残酷。你内心有抱负，渴望证明自己的价值，即使面对困境也不放弃理想。',
+                traits: '沉稳、负责、正直、坚韧、务实'
+            },
+            shijin: {
+                name: '史进',
+                title: '九纹龙',
+                emoji: '🐉',
+                description: '你就像史进一样，年轻热血，充满闯劲。你重情重义，敢于为朋友两肋插刀。你不喜欢循规蹈矩，更向往自由洒脱的生活。你有一身本领，但缺乏经验，偶尔会冲动行事。你的热情和勇气让人印象深刻，是个真性情的人。',
+                traits: '热血、重义、勇敢、洒脱、率真'
+            },
+            chaijin: {
+                name: '柴进',
+                title: '小旋风',
+                emoji: '🌪️',
+                description: '你就像柴进一样，慷慨大方，待人宽厚。你出身优越，但从不摆架子，对人总是礼遇有加。你乐于助人，经常帮助有困难的人。你有风度，讲究体面，做事有分寸。你追求和平，但也有自己的底线和原则。',
+                traits: '慷慨、仁厚、有风度、宽容、重礼'
+            },
+            yanqing: {
+                name: '燕青',
+                title: '浪子',
+                emoji: '🎭',
+                description: '你就像燕青一样，机智灵活，多才多艺。你善于察言观色，懂得随机应变。你外表看似轻浮，实则深谙世故。你能在各种场合游刃有余，既能与上层交流，也能与底层打成一片。你聪明但不自负，是个情商很高的人。',
+                traits: '机智、多才、圆滑、灵活、高情商'
+            },
+            huarong: {
+                name: '花荣',
+                title: '小李广',
+                emoji: '🏹',
+                description: '你就像花荣一样，追求精准和完美。你在自己擅长的领域有着极高的专注度和技艺。你忠诚可靠，对朋友真心实意。你不喜欢张扬，但关键时刻总能一击即中。你做事有原则，追求卓越，是个值得信赖的专业人士。',
+                traits: '精准、专注、忠诚、专业、低调'
+            },
+            daizong: {
+                name: '戴宗',
+                title: '神行太保',
+                emoji: '💨',
+                description: '你就像戴宗一样，行动迅速，反应敏捷。你灵活变通，善于在复杂的环境中找到出路。你交际广泛，朋友遍天下。你做事讲究效率，不喜欢拖泥带水。你为人机灵，但也讲义气，是个靠谱的朋友。',
+                traits: '敏捷、灵活、高效、机灵、义气'
+            },
+            ruanxiaoqi: {
+                name: '阮小七',
+                title: '活阎罗',
+                emoji: '⚓',
+                description: '你就像阮小七一样，豪爽直率，无拘无束。你生性乐观，不为小事烦恼。你勇敢无畏，面对困难从不退缩。你重视兄弟情谊，对朋友讲义气。你喜欢自由自在的生活，不受世俗约束。你的真诚和勇气让人敬佩。',
+                traits: '豪爽、乐观、勇敢、自由、真诚'
+            },
+            guansheng: {
+                name: '关胜',
+                title: '大刀',
+                emoji: '⚔️',
+                description: '你就像关胜一样，忠勇双全，正气凛然。你有着强烈的正义感和荣誉感。你做事光明磊落，从不投机取巧。你对传统价值观有着坚定的信念，讲究忠孝节义。你威严而不失亲和，是个令人尊敬的领导者。',
+                traits: '忠勇、正直、威严、有原则、令人尊敬'
+            }
+        };
+
+        // 测试题目
+        const questions = [
+            {
+                question: '当朋友遇到困难向你求助时，你会：',
+                options: [
+                    { text: '立即放下手头的事情去帮忙', scores: { songjiang: 3, likui: 3, luzhishen: 3, chaijin: 3, shijin: 2, ruanxiaoqi: 2 } },
+                    { text: '先了解情况，制定合理的帮助计划', scores: { wuyong: 3, songjiang: 2, linchong: 2, yanqing: 2, yangzhi: 2 } },
+                    { text: '尽力帮忙，但也会考虑自己的能力范围', scores: { wusong: 2, lujunyi: 2, linchong: 2, huarong: 2, guansheng: 2 } },
+                    { text: '建议朋友自己想办法解决，必要时再出手', scores: { gongsunsheng: 3, wuyong: 2, daizong: 2 } }
+                ]
+            },
+            {
+                question: '面对不公平的事情，你通常会：',
+                options: [
+                    { text: '立即站出来，直接对抗', scores: { wusong: 3, likui: 3, luzhishen: 3, shijin: 3, ruanxiaoqi: 2, guansheng: 2 } },
+                    { text: '先忍耐观察，等待合适的时机再行动', scores: { linchong: 3, wuyong: 2, lujunyi: 2, yangzhi: 3 } },
+                    { text: '用智慧和策略来解决问题', scores: { wuyong: 3, songjiang: 2, gongsunsheng: 2, yanqing: 3, daizong: 2 } },
+                    { text: '尽量避免卷入，除非触及底线', scores: { gongsunsheng: 2, lujunyi: 2, chaijin: 2 } }
+                ]
+            },
+            {
+                question: '在团队中，你更倾向于扮演什么角色：',
+                options: [
+                    { text: '领导者，统筹全局', scores: { songjiang: 3, wuyong: 2, guansheng: 2 } },
+                    { text: '执行者，冲锋在前', scores: { wusong: 3, likui: 3, luzhishen: 2, shijin: 2, ruanxiaoqi: 2 } },
+                    { text: '谋士，出谋划策', scores: { wuyong: 3, gongsunsheng: 2, yanqing: 2 } },
+                    { text: '核心骨干，可靠稳重', scores: { linchong: 3, lujunyi: 3, yangzhi: 2, huarong: 2 } }
+                ]
+            },
+            {
+                question: '你的决策风格更偏向于：',
+                options: [
+                    { text: '凭直觉和感觉快速决定', scores: { likui: 3, luzhishen: 2, shijin: 2, ruanxiaoqi: 2 } },
+                    { text: '深思熟虑后谨慎决定', scores: { wuyong: 3, linchong: 3, lujunyi: 2, yangzhi: 2 } },
+                    { text: '综合考虑各方意见后决定', scores: { songjiang: 3, wuyong: 2, yanqing: 2, chaijin: 2 } },
+                    { text: '按照原则和正义标准决定', scores: { wusong: 3, luzhishen: 2, lujunyi: 2, guansheng: 3 } }
+                ]
+            },
+            {
+                question: '你如何看待规则和约束：',
+                options: [
+                    { text: '规则是用来打破的，跟着感觉走', scores: { likui: 3, luzhishen: 2, shijin: 2, ruanxiaoqi: 3 } },
+                    { text: '尊重规则，但不公正的规则应该改变', scores: { wusong: 3, songjiang: 2, linchong: 2, yangzhi: 2 } },
+                    { text: '规则很重要，应该严格遵守', scores: { lujunyi: 3, linchong: 2, guansheng: 3, huarong: 2 } },
+                    { text: '规则只是形式，重要的是内在的道', scores: { gongsunsheng: 3, wuyong: 2, yanqing: 2 } }
+                ]
+            },
+            {
+                question: '当计划遇到意外变化时，你会：',
+                options: [
+                    { text: '灵活应变，随机应对', scores: { luzhishen: 3, likui: 2, wusong: 2, daizong: 3, yanqing: 2 } },
+                    { text: '快速调整策略，制定新方案', scores: { wuyong: 3, songjiang: 2, gongsunsheng: 2, yanqing: 2 } },
+                    { text: '保持冷静，稳扎稳打', scores: { linchong: 3, lujunyi: 2, yangzhi: 3, huarong: 2 } },
+                    { text: '凭借实力直接突破困难', scores: { wusong: 3, lujunyi: 2, guansheng: 2 } }
+                ]
+            },
+            {
+                question: '你更喜欢什么样的生活方式：',
+                options: [
+                    { text: '自由自在，随心所欲', scores: { likui: 3, luzhishen: 3, gongsunsheng: 2, shijin: 3, ruanxiaoqi: 3 } },
+                    { text: '有规划，追求目标和成就', scores: { songjiang: 3, lujunyi: 2, wuyong: 2, yangzhi: 2 } },
+                    { text: '稳定踏实，守护珍视的东西', scores: { linchong: 3, lujunyi: 2, huarong: 2, chaijin: 2 } },
+                    { text: '追求真理和内心的平静', scores: { gongsunsheng: 3, wuyong: 2, guansheng: 2 } }
+                ]
+            },
+            {
+                question: '你认为最重要的品质是：',
+                options: [
+                    { text: '忠诚和义气', scores: { songjiang: 3, likui: 3, linchong: 2, shijin: 3, daizong: 2, ruanxiaoqi: 2 } },
+                    { text: '正义和公平', scores: { wusong: 3, luzhishen: 3, lujunyi: 2, guansheng: 3 } },
+                    { text: '智慧和谋略', scores: { wuyong: 3, gongsunsheng: 2, yanqing: 3 } },
+                    { text: '真诚和坦率', scores: { likui: 2, luzhishen: 2, wusong: 2, ruanxiaoqi: 2 } }
+                ]
+            },
+            {
+                question: '面对强大的对手，你会：',
+                options: [
+                    { text: '勇敢迎战，绝不退缩', scores: { wusong: 3, likui: 3, luzhishen: 2, shijin: 2, ruanxiaoqi: 2 } },
+                    { text: '以智取胜，避其锋芒', scores: { wuyong: 3, gongsunsheng: 2, yanqing: 3 } },
+                    { text: '先示弱，寻找时机反击', scores: { linchong: 3, songjiang: 2, yangzhi: 2 } },
+                    { text: '正面对决，凭实力说话', scores: { lujunyi: 3, wusong: 2, guansheng: 3, huarong: 2 } }
+                ]
+            },
+            {
+                question: '在社交场合中，你通常是：',
+                options: [
+                    { text: '热情主动，活跃气氛', scores: { luzhishen: 3, likui: 2, songjiang: 2, shijin: 2, ruanxiaoqi: 2 } },
+                    { text: '善于交际，八面玲珑', scores: { songjiang: 3, wuyong: 2, yanqing: 3, daizong: 2 } },
+                    { text: '礼貌得体，保持距离', scores: { lujunyi: 3, linchong: 2, gongsunsheng: 2, chaijin: 3 } },
+                    { text: '话不多，但句句在理', scores: { wusong: 2, gongsunsheng: 3, linchong: 2, yangzhi: 2, huarong: 2 } }
+                ]
+            },
+            {
+                question: '当有人背叛了你的信任，你会：',
+                options: [
+                    { text: '立即报复，以牙还牙', scores: { likui: 3, wusong: 2, shijin: 2 } },
+                    { text: '断绝关系，从此陌路', scores: { wusong: 3, lujunyi: 2, linchong: 2, yangzhi: 2, guansheng: 2 } },
+                    { text: '尝试理解原因，看情况是否原谅', scores: { songjiang: 3, luzhishen: 2, chaijin: 2, yanqing: 2 } },
+                    { text: '内心失望，但不会表露出来', scores: { gongsunsheng: 3, linchong: 2, lujunyi: 2, huarong: 2 } }
+                ]
+            },
+            {
+                question: '你如何处理压力和困境：',
+                options: [
+                    { text: '直接面对，全力突破', scores: { wusong: 3, likui: 2, luzhishen: 2, shijin: 2, guansheng: 2 } },
+                    { text: '冷静分析，寻找解决方案', scores: { wuyong: 3, gongsunsheng: 2, lujunyi: 2, yanqing: 2, huarong: 2 } },
+                    { text: '坚持忍耐，等待转机', scores: { linchong: 3, lujunyi: 2, yangzhi: 3 } },
+                    { text: '寻求他人帮助和支持', scores: { songjiang: 3, luzhishen: 2, chaijin: 2, daizong: 2 } }
+                ]
+            }
+        ];
+
+        let currentQuestion = 0;
+        let scores = {
+            songjiang: 0,
+            wusong: 0,
+            linchong: 0,
+            likui: 0,
+            wuyong: 0,
+            luzhishen: 0,
+            lujunyi: 0,
+            gongsunsheng: 0,
+            yangzhi: 0,
+            shijin: 0,
+            chaijin: 0,
+            yanqing: 0,
+            huarong: 0,
+            daizong: 0,
+            ruanxiaoqi: 0,
+            guansheng: 0
+        };
+
+        function startTest() {
+            document.getElementById('coverPage').classList.add('hidden');
+            document.getElementById('testContainer').classList.add('active');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const question = questions[currentQuestion];
+            document.getElementById('questionTitle').textContent = question.question;
+
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.innerHTML = `
+                    <div class="option-radio"></div>
+                    <div>${option.text}</div>
+                `;
+                optionDiv.onclick = () => selectOption(index);
+                optionsContainer.appendChild(optionDiv);
+            });
+
+            updateProgress();
+        }
+
+        function selectOption(index) {
+            const question = questions[currentQuestion];
+            const selectedScores = question.options[index].scores;
+
+            // 更新分数
+            for (let character in selectedScores) {
+                scores[character] += selectedScores[character];
+            }
+
+            // 视觉反馈
+            document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+            document.querySelectorAll('.option')[index].classList.add('selected');
+
+            // 延迟后进入下一题
+            setTimeout(() => {
+                currentQuestion++;
+                if (currentQuestion < questions.length) {
+                    showQuestion();
+                } else {
+                    showResult();
+                }
+            }, 500);
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = `第 ${currentQuestion + 1} / ${questions.length} 题`;
+        }
+
+        function showResult() {
+            // 找出得分最高的角色
+            let maxScore = 0;
+            let resultCharacter = '';
+
+            for (let character in scores) {
+                if (scores[character] > maxScore) {
+                    maxScore = scores[character];
+                    resultCharacter = character;
+                }
+            }
+
+            const result = characters[resultCharacter];
+
+            document.getElementById('questionSection').classList.remove('active');
+            document.getElementById('resultSection').classList.add('active');
+
+            document.getElementById('characterName').textContent = result.name;
+            document.getElementById('characterTitle').textContent = result.title;
+            document.getElementById('characterIcon').textContent = result.emoji;
+            document.getElementById('characterDesc').textContent = result.description;
+            document.getElementById('characterTraits').textContent = result.traits;
+        }
+
+        function restartTest() {
+            currentQuestion = 0;
+            scores = {
+                songjiang: 0,
+                wusong: 0,
+                linchong: 0,
+                likui: 0,
+                wuyong: 0,
+                luzhishen: 0,
+                lujunyi: 0,
+                gongsunsheng: 0,
+                yangzhi: 0,
+                shijin: 0,
+                chaijin: 0,
+                yanqing: 0,
+                huarong: 0,
+                daizong: 0,
+                ruanxiaoqi: 0,
+                guansheng: 0
+            };
+
+            document.getElementById('resultSection').classList.remove('active');
+            document.getElementById('questionSection').classList.add('active');
+            showQuestion();
+        }
+    </script>
+</body>
+</html>
